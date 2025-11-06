@@ -1,0 +1,9 @@
+{
+    "mypy.enabled": true,
+    "mypy.dmypyExecutable": "path/to/.venv/bin/dmypy",
+    "mypy.runUsingActiveInterpreter": true,
+    "mypy.configFile": "path/to/pyproject.toml",
+    "mypy.targets": ["."],
+    "git.allowNoVerifyCommit": true,
+    "mypy.debugLogging": true
+}

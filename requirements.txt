@@ -1,0 +1,12 @@
+future
+ipython
+ipywidgets
+matplotlib
+mypy
+notebook
+numpy
+pandas
+regex
+seaborn
+tqdm
+
