@@ -1,0 +1,14 @@
+PROJECT TODOs
+===============
+
+
+
+
+
+
+Example:
+    ☐ use CMD+ENTER to add a new todo item
+    ☐ ALT+D mark todo as done
+    ☐ ALT-C mark todo as cancelled
+    ☐ use "@" to add tags, e.g. @critical @high @low @today
+    Notes like this can be added anywhere

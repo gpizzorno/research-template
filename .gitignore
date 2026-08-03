@@ -1,11 +1,11 @@
 # other
 .DS_Store
-.notes/
+# .notes/
 .vscode/
 *_bak/
 temp_*
-tex/
-TODO*
+# tex/
+# TODO*
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

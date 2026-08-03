@@ -1,0 +1,171 @@
+\documentclass[twoside]{article}
+\usepackage[affil-it]{authblk}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{csquotes}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage[hang,ragged]{footmisc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[style=authoryear]{biblatex}
+\usepackage{tabulary}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage[protrusion=true,expansion=true,tracking=true,nopatch=footnote]{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[oldstyle,proportional]{libertinus}
+\usepackage[ttdefault]{sourcecodepro}
+\usepackage{FiraSans}
+\usepackage[firstpageonly=true, scale=0.8, hpos=0.5\paperwidth, vpos=0.5\paperheight, angle=45, colormodel=rgb, color={[rgb]{1, 0.8, 0.8}}]{draftwatermark}
+
+% Page setup
+\geometry{
+  letterpaper,
+  left=73pt,
+  right=73pt,
+  top=73pt,
+  headheight=30pt,
+  headsep=20pt,
+  bottom=73pt,
+  footskip=45pt
+}
+\setlength{\columnsep}{28pt}
+\renewcommand{\headruleskip}{3pt}
+\titleformat*{\section}{\bfseries\large\singlespacing\raggedright}
+\titleformat*{\subsection}{\bfseries\normalsize\singlespacing\raggedright}
+\titlespacing*{\section}{0pt}{2ex plus .5ex minus .2ex}{2.5ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{0ex plus .2ex minus .2ex}{1.5ex plus .2ex}
+
+% Fonts
+\DeclareTextFontCommand{\token}{\footnotesize\sffamily}
+\DeclareTextFontCommand{\tokenfn}{\scriptsize\sffamily}
+\titlelabel{\thetitle.\quad}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf[OHR]{\sffamily\scriptsize \thepage}
+\fancyhf[OHL]{\sffamily\footnotesize SHORT-TITLE}
+\fancyhf[EHL]{\sffamily\scriptsize \thepage}
+\fancyhf[EHR]{\sffamily\footnotesize SHORT-TITLE}
+\fancyhf[OFC]{\sffamily\scriptsize \thepage}
+\fancyhf[EFC]{\sffamily\scriptsize \thepage}
+
+% First page style
+\fancypagestyle{firststyle}{
+  \fancyhf{}
+  \fancyfoot[C]{\sffamily\scriptsize \thepage}
+  \renewcommand{\headrulewidth}{0pt} % removes horizontal header line
+}
+
+% Captions
+\DeclareCaptionFormat{base}{\footnotesize\sffamily\ \textbf{#1#2}{#3}}
+\captionsetup[table]{labelsep=period, justification=centering, format=base}
+\captionsetup[figure]{labelsep=period, justification=centering, format=base}
+
+% Footnotes
+\setlength{\footnotesep}{10pt} % Space between notes
+\setlength{\skip\footins}{30pt} % Space between body and notes
+\setlength{\footnotemargin}{0.8em} % Space after the mark
+% \setcounter{collectmore}{-5} % setting for multicols footnotes handling
+
+% Bibliography setup
+\addbibresource[location=remote]{BETTER-BIBTEX-URL}
+% \addbibresource{references.biblatex}
+\DefineBibliographyStrings{english}{page={},pages={}}
+\renewcommand{\postnotedelim}{\iffieldpages{postnote}{\addcolon}{\addcomma\space}}
+\DeclareFieldFormat{postnote}{#1}
+
+% Tables
+\renewcommand{\arraystretch}{1.5}
+
+% Hyperlink setup
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  filecolor=black,
+  urlcolor=black,
+  citecolor=black,
+}
+\urlstyle{same}
+
+% Code listing setup
+% XML style
+\lstdefinelanguage{XML}{
+  morestring=[b]", % chktex 18
+  morestring=[s]{>}{<},
+  moredelim=[s]{<}{\ },
+  moredelim=[s]{</}{>},
+  moredelim=[l]{/>},
+  moredelim=[l]{>},
+  morecomment=[s]{<!--}{-->},
+  morekeywords={label,type},
+  upquote=true,
+  basicstyle=\ttfamily\footnotesize\color{OliveGreen}\bfseries,
+  keywordstyle=\color{green!25!yellow!55!black}\mdseries,
+  identifierstyle=\color{black}\mdseries,
+  stringstyle=\color{BrickRed}\mdseries,
+  commentstyle=\color{CadetBlue!80}\mdseries,
+  breaklines=true,
+  showstringspaces=false,
+  backgroundcolor=\color{white},
+}
+
+\lstdefinelanguage{JSON}{
+  string=[s]{\ \ "}{"}, % chktex 18
+  comment=[s]{\ "}{"}, % chktex 18
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{green!25!yellow!55!black},
+  identifierstyle=\color{Periwinkle},
+  stringstyle=\color{OliveGreen}\bfseries,
+  commentstyle=\color{BrickRed},
+  breaklines=false,
+  showstringspaces=false,
+  backgroundcolor=\color{white},
+}
+
+% Title/Affilitation setup
+\setlength{\affilsep}{5pt}
+\renewcommand\Affilfont{\itshape\small} % chktex 6
+
+\title{PAPER-TITLE\vspace{20pt}}
+\author{PAPER-AUTHOR\textsuperscript{*}}
+\affil{AFFILIATION\vspace{-20pt}}
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{firststyle}
+
+\begin{abstract}
+  \itshape
+  Abstract. The code is publicly available at \url{https://github.com/}.
+  \vspace{20pt}
+\end{abstract}
+
+\begin{multicols}{2}
+
+  \renewcommand{\thefootnote}{*}
+  \footnotetext{AUTHOR-DETAILS}
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+
+  TEXT
+
+  \printbibliography{}
+
+\end{multicols}
+\end{document}
