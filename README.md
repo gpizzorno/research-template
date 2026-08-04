@@ -1,4 +1,4 @@
-# research-template
+# Research Template
 
 A starter template for Python-based research projects: a consistent folder
 layout, linting/type-checking config, and editor settings so a new project
