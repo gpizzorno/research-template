@@ -1,3 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# update these with project-specific information
+name = "research-project"
+version = "0.1.0"
+description = "A research project"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "AUTHOR" }]
+requires-python = ">=3.11"
 dependencies = [
   "matplotlib",
   "numpy",
@@ -18,11 +32,35 @@ dev = [
   "ruff",
   "ty",
 ]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["source*"]
+
+# wiring for research-helpers (https://gpizzorno.github.io/research-helpers/)
+[tool.research-helpers.paper]
+main            = "tex/paper.tex"
+tables-dir      = "tex/tables"
+figures-dir     = "tex/figures"
+bbl             = "tex/paper.bbl"
+build-dir       = "build"
+text-width-pt   = 468.295      # \showthe\textwidth
+column-width-pt = 220.147      # \showthe\columnwidth, inside multicols
+
+[tool.research-helpers.figures]
+profile = "screen"
+palette = "colorblind"
+dpi     = 300
+
+[tool.research-helpers.arxiv]
+engine     = "xelatex"
+texlive    = 2025
+bbl-format = "3.3"
+
 # https://github.com/charliermarsh/ruff#configuration
 [tool.ruff]
 line-length = 120
-target-version = "py39"
-ignore-init-module-imports = true
+target-version = "py311"
 extend-include = ["*.ipynb"]
 
 [tool.ruff.lint]
@@ -80,14 +118,14 @@ select = [
   "W",
 ]
 
-[tool.ruff.flake8-quotes]
+[tool.ruff.lint.flake8-quotes]
 docstring-quotes = "double"
 inline-quotes = "single"
 
 [tool.ruff.format]
 quote-style = "single" # Prefer single quotes over double quotes
   
-[tool.ruff.isort]
+[tool.ruff.lint.isort]
 section-order = [
   "future",
   "standard-library",
@@ -96,7 +134,7 @@ section-order = [
   "local-folder",
 ]
 
-[tool.ruff.per-file-ignores]
+[tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["E402"] # ignore import violations in init files
 "*test*" = [
   "D103",    # undocumented-public-function
