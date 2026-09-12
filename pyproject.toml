@@ -1,3 +1,23 @@
+dependencies = [
+  "matplotlib",
+  "numpy",
+  "pandas",
+  "regex",
+  "research-helpers[figures,latex]",
+  "seaborn",
+  "tqdm",
+]
+
+[project.optional-dependencies]
+notebooks = [
+  "ipython",
+  "ipywidgets",
+  "notebook",
+]
+dev = [
+  "ruff",
+  "ty",
+]
 # https://github.com/charliermarsh/ruff#configuration
 [tool.ruff]
 line-length = 120

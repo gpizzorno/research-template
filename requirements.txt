@@ -1,12 +1,2 @@
-future
-ipython
-ipywidgets
-matplotlib
-mypy
-notebook
-numpy
-pandas
-regex
-seaborn
-tqdm
-
+# Dependencies are declared in pyproject.toml. This file just installs the project.
+-e .[notebooks,dev]
