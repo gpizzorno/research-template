@@ -1,9 +1,16 @@
 {
-    "mypy.enabled": true,
-    "mypy.dmypyExecutable": "path/to/.venv/bin/dmypy",
-    "mypy.runUsingActiveInterpreter": true,
-    "mypy.configFile": "path/to/pyproject.toml",
-    "mypy.targets": ["."],
-    "git.allowNoVerifyCommit": true,
-    "mypy.debugLogging": true
+    // Point these at your own checkout; ty ships as a language server via the Astral extension.
+    "ty.importStrategy": "fromEnvironment",
+    "ty.interpreter": ["path/to/.venv/bin/python"],
+    "ruff.configuration": "path/to/pyproject.toml",
+    "ruff.importStrategy": "fromEnvironment",
+    "python.defaultInterpreterPath": "path/to/.venv/bin/python",
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+    "git.allowNoVerifyCommit": true
 }
