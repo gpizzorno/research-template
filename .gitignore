@@ -1,11 +1,12 @@
 # other
 .DS_Store
-# .notes/
 .vscode/
 *_bak/
 temp_*
 # tex/
-# TODO*
+
+# LaTeX build output
+tex/out_dir/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

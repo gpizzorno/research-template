@@ -1,9 +1,6 @@
 \documentclass[11pt,twoside]{article}
 \usepackage[affil-it]{authblk}
-\usepackage[T1]{fontenc}
 \usepackage{amsmath}
-\usepackage{amsfonts}
-\usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{booktabs}
@@ -16,18 +13,23 @@
 \usepackage[hang,ragged]{footmisc}
 \usepackage{hyperref}
 \usepackage{url}
-\usepackage[style=authoryear,maxbibnames=10]{biblatex}
+\usepackage[style=authoryear,maxbibnames=10,uniquename=false,uniquelist=false]{biblatex}
 \usepackage{tabulary}
 \usepackage{tabularx}
 \usepackage{caption}
-\usepackage{titlesec}
+\usepackage[nobottomtitles*]{titlesec}
 \usepackage{listings}
 \usepackage[protrusion=true,expansion=false,tracking=true,nopatch=footnote]{microtype}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[oldstyle,proportional]{libertinus}
 \usepackage[ttdefault]{sourcecodepro}
 \usepackage{FiraSans}
+\usepackage{rhtextmath} % maths in generated tables set as text, in the tables' typeface (research-helpers sty)
 \usepackage[firstpageonly=true, scale=0.8, hpos=0.5\paperwidth, vpos=0.5\paperheight, angle=45, colormodel=rgb, color={[rgb]{1, 0.8, 0.8}}]{draftwatermark}
+
+% nobottomtitles*: a heading that would start in the last hundredth of the text height moves to the next
+% page (titlesec's default is .2\textheight)
+\renewcommand{\bottomtitlespace}{.01\textheight}
 
 % page setup
 \geometry{
@@ -69,10 +71,26 @@
 % keep the baseline fixed when a line contains something slightly tall like inline maths
 \lineskiplimit=-0.17\gridunit    % -2.04pt at 10pt, -2.24pt at 11pt
 
+% displays keep clear of the text around them
+\apptocmd{\normalsize}{%
+  \abovedisplayskip=0.75\gridunit plus 0.25\gridunit minus 0.1\gridunit\relax
+  \belowdisplayskip=0.75\gridunit plus 0.25\gridunit minus 0.1\gridunit\relax
+  \abovedisplayshortskip=0.25\gridunit plus 0.25\gridunit\relax
+  \belowdisplayshortskip=0.5\gridunit plus 0.25\gridunit minus 0.1\gridunit\relax
+}{}{\PackageError{paper}{could not patch \string\normalsize}{}}
+
+% rows of a multi-line display (align) are a line plus \jot apart
+\setlength{\jot}{0.5\gridunit}
+
+% a heading, row label, or marker of a table, quoted in its caption, as printed
+\newcommand{\tabterm}[1]{\emph{#1}}
+
 % fonts
 \DeclareTextFontCommand{\token}{\footnotesize\sffamily}
 \DeclareTextFontCommand{\tokenfn}{\scriptsize\sffamily}
 \titlelabel{\thetitle.\enspace}
+% append "Appendix" to heading
+\apptocmd{\appendix}{\titleformat{\section}{\sffamily\bfseries\large\raggedright\lineskiplimit=-0.5\gridunit\setlength{\baselineskip}{\gridunit}}{\appendixname~\thesection.}{.5em}{}}{}{\errmessage{could not patch \string\appendix}}
 
 % Header and footer
 \pagestyle{fancy}
@@ -92,22 +110,56 @@
 
 % Captions
 \DeclareCaptionFormat{base}{\scriptsize\sffamily\ \textbf{#1#2}{#3}}
-\captionsetup[table]{labelsep=period, justification=centering, format=base}
-\captionsetup[figure]{labelsep=period, justification=centering, format=base}
+\captionsetup[table]{labelsep=period, justification=justified, format=base}
+\captionsetup[figure]{labelsep=period, justification=justified, format=base}
 
 % Footnotes
 \setlength{\footnotesep}{10pt} % Space between notes
-\setlength{\skip\footins}{30pt} % Space between body and notes
+\setlength{\skip\footins}{20pt} % Space between body and notes
 \setlength{\footnotemargin}{0.8em} % Space after the mark
 % \setcounter{collectmore}{-5} % setting for multicols footnotes handling
 
 % Bibliography setup
-\addbibresource[location=remote]{BETTER-BIBTEX-URL}
-% static bibliography setup
-% \addbibresource{references.biblatex}
+\addbibresource{references.biblatex}
+% or a live export from Zotero through Better BibTeX, which needs Zotero running
+% \addbibresource[location=remote]{BETTER-BIBTEX-URL}
+\AtBeginBibliography{\small}
 \DefineBibliographyStrings{english}{page={},pages={}}
-\renewcommand{\postnotedelim}{\iffieldpages{postnote}{\addcolon}{\addcomma\space}}
+% a long identifier that cannot break stretches its line instead of overflowing it
+\appto{\bibsetup}{\emergencystretch=2em}
+% an arXiv identifier is kept on one line, not broken at its full stop
+\makeatletter
+\DeclareFieldFormat{eprint:arxiv}{%
+  arXiv\addcolon\space
+  \ifhyperref
+    {\href{https://arxiv.org/\abx@arxivpath/#1}{\mbox{\nolinkurl{#1}}}}
+    {\mbox{\nolinkurl{#1}}}}
+\makeatother
+% a pinpoint opens on its page, after a colon, and any further locator follows a comma
+\ExplSyntaxOn
+\tl_new:N \l__pinpoint_postnote_tl
+\cs_new_protected:Npn \__pinpoint_if_page_first:TF #1#2
+{
+  \savefield{postnote}{\l__pinpoint_postnote_tl}
+  \exp_args:NnV \regex_match:nnTF { \A \d } \l__pinpoint_postnote_tl {#1} {#2}
+}
+\renewcommand{\postnotedelim}{\iffieldpages{postnote}{\addcolon}{\__pinpoint_if_page_first:TF{\addcolon}{\addcomma\space}}}
+\ExplSyntaxOff
 \DeclareFieldFormat{postnote}{#1}
+
+% show URLs only when needed
+\DeclareBibliographyCategory{needsurl}
+
+% redefine the URL macro to print the URL only for an entry in the above category
+% (\addtocategory{needsurl}{<key>} adds one)
+\renewbibmacro*{url+urldate}{%
+  \ifcategory{needsurl}
+  {\printfield{url}%
+    \iffieldundef{urlyear}
+    {}
+    {\setunit*{\addspace}%
+  \printurldate}}
+{}}
 
 % Tables
 \renewcommand{\arraystretch}{1.5}
@@ -178,9 +230,12 @@
 
 \begin{abstract}
   \itshape
-  Abstract. The code is publicly available at \url{https://github.com/}.
-  \vspace{20pt}
+  Abstract.
+  \vspace{10pt}
 \end{abstract}
+
+\noindent\textbf{\footnotesize Keywords:}~{\footnotesize KEYWORDS}
+\vspace{10pt}
 
 \begin{multicols}{2}
 
@@ -200,6 +255,12 @@
     \caption{A generated figure.}
     \label{fig:example}
   \end{figure}
+
+  \section*{Data and Code Availability}
+  \label{sec:availability}
+  \addcontentsline{toc}{section}{Data and Code Availability}
+
+  AVAILABILITY. The code is publicly available at \url{https://github.com/}.
 
   \printbibliography{}
 

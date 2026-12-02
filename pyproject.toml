@@ -42,8 +42,8 @@ include = ["source*"]
 main            = "tex/paper.tex"
 tables-dir      = "tex/tables"
 figures-dir     = "tex/figures"
-bbl             = "tex/paper.bbl"
 build-dir       = "build"
+# the widths are measured in tex/paper.tex, and measured again after any change to its preamble
 text-width-pt   = 468.295      # \showthe\textwidth
 column-width-pt = 220.147      # \showthe\columnwidth, inside multicols
 
@@ -56,6 +56,10 @@ dpi     = 300
 engine     = "xelatex"
 texlive    = 2025
 bbl-format = "3.3"
+markers    = ["[PAGE]", "[CITATION NEEDED]"]   # must not reach a submission
+
+[tool.research-helpers.latex]
+text-math = true   # tables' maths set as text, through tex/rhtextmath.sty (research-helpers sty)
 
 # https://github.com/charliermarsh/ruff#configuration
 [tool.ruff]
