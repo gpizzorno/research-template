@@ -15,7 +15,6 @@ tex/            LaTeX paper template (paper.tex)
   tables/       Generated .tex tables, written by --install
   figures/      Generated .png figures, written by --install
 build/          Scratch space for generated artefacts (gitignored)
-TODO            Task list
 ```
 
 `data/` and `source/` are checked in empty (via `.gitkeep`) so the layout is
@@ -23,20 +22,11 @@ present from the start, but their contents are meant to stay untracked or be
 added deliberately per project — check `.gitignore` before assuming
 otherwise.
 
-`tex/paper.tex` is a starting point for writing up results: a two-column
-article template (title/author/affiliation, abstract, *biblatex* references,
-custom fonts and captions) meant to be adapted per paper. It ships with one
-generated table and one generated figure already included, so the pipeline
-below works on a fresh clone.
+`tex/paper.tex` is a starting point for writing up results: a two-column article template (title/author/affiliation, abstract and keywords, a data and code availability section, *biblatex* references, custom fonts and captions) meant to be adapted per paper. It ships with one generated table and one generated figure already included, so the pipeline below works on a fresh clone.
 
-`TODO` is a project task list formatted for the
-[Todo+](https://marketplace.visualstudio.com/items?itemName=fabiospampinato.vscode-todo-plus)
-VS Code extension (checkboxes, tags like `@critical`, keyboard shortcuts to
-add/complete items).
+The paper builds with XeLaTeX: `cd tex && latexmk -g paper.tex` writes `tex/out_dir/paper.pdf`, with the options set in `tex/.latexmkrc`. The bibliography is read from `tex/references.biblatex`, which a reference manager's export can overwrite.
 
-By default, `tex/` and `TODO*` sync with the repo. If you'd rather keep them
-local-only (*e.g.*, per-paper drafts or a personal task list you don't want to
-publish), uncomment the corresponding lines in `.gitignore`.
+By default, `tex/` syncs with the repo. If you'd rather keep it local-only (*e.g.*, per-paper drafts you don't want to publish), uncomment the corresponding line in `.gitignore`.
 
 ## Getting started
 
@@ -69,6 +59,8 @@ python -m source.report.tables             # build into build/tables/
 python -m source.report.tables --install   # and copy into tex/tables/
 python -m source.report.tables --check     # fail if the paper is behind the data
 ```
+
+Maths in a generated table is set in the table's own typeface by `tex/rhtextmath.sty`, which `research-helpers sty` installs and `research-helpers sty --check` compares with the pinned release. research-helpers is pinned exactly, since its version is an input to every generated table and figure.
 
 ## Tooling
 
