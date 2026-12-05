@@ -17,7 +17,7 @@ dependencies = [
   "numpy",
   "pandas",
   "regex",
-  "research-helpers[figures,latex]==1.5.1", # pinned exactly: its version is an input to every generated float
+  "research-helpers[figures,latex]==1.6.0", # pinned exactly: its version is an input to every generated float
   "seaborn",
   "tqdm",
 ]
@@ -29,8 +29,8 @@ notebooks = [
   "notebook",
 ]
 dev = [
-  "ruff",
-  "ty",
+  "ruff==0.17.6",
+  "ty==1.2.0",
 ]
 
 [tool.setuptools.packages.find]

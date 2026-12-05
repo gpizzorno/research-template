@@ -12,9 +12,8 @@ image rather than writing it.
 
 from __future__ import annotations
 
-import matplotlib.pyplot as plt
 from research_helpers.build import FIGURES, Registry
-from research_helpers.figures import apply_style, render
+from research_helpers.figures import apply_style, render, subplots
 
 figures = Registry(FIGURES)
 
@@ -25,15 +24,12 @@ def example() -> bytes:
     # 'print' sizes the figure to \textwidth and uses paper font sizes
     apply_style(profile='print')
 
-    figure, axes = plt.subplots()
+    # made without pyplot, so that no GUI backend can resize it
+    figure, axes = subplots()
     axes.plot([1, 2, 3, 4], [0.71, 0.78, 0.82, 0.85], marker='o')
     axes.set_xlabel('Iteration')
     axes.set_ylabel('Accuracy')
-
-    try:
-        return render(figure)
-    finally:
-        plt.close(figure)
+    return render(figure)
 
 
 if __name__ == '__main__':
