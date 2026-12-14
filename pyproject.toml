@@ -17,7 +17,7 @@ dependencies = [
   "numpy",
   "pandas",
   "regex",
-  "research-helpers[figures,latex]==1.6.1", # pinned exactly: its version is an input to every generated float
+  "research-helpers[figures,latex]==1.7.0", # pinned exactly: its version is an input to every generated float
   "seaborn",
   "tqdm",
 ]
